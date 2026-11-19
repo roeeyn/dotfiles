@@ -28,6 +28,11 @@ if [ -f "$HOME/.config/zsh/db.zsh" ]; then
   source "$HOME/.config/zsh/db.zsh"
 fi
 
+# Homebrew cask defaults (user-level ~/Applications, no admin needed)
+if [ -f "$HOME/.config/zsh/homebrew.zsh" ]; then
+  source "$HOME/.config/zsh/homebrew.zsh"
+fi
+
 # Load global ENV variables
 # Load private env vars (secrets)
 ENV_PRIVATE="$HOME/.dotfiles/dot/env/.env"
@@ -102,4 +107,8 @@ fi
 # Event hooks for rex-review blocks (inert elsewhere)
 if [ -f "$HOME/.config/zsh/rex-review.zsh" ]; then
   source "$HOME/.config/zsh/rex-review.zsh"
+fi
+
+if [ -f "$HOME/.config/zsh/rex-restore.zsh" ]; then
+  source "$HOME/.config/zsh/rex-restore.zsh"
 fi

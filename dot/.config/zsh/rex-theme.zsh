@@ -10,7 +10,8 @@
 
 # The theme list ships inside the app bundle; beta and stable installs differ in name.
 if [[ -z "${REX_THEMES_JSON:-}" ]]; then
-  for _rex_app in "/Applications/Rex Beta.app" "/Applications/Rex.app"; do
+  for _rex_app in "$HOME/Applications/Rex Beta.app" "$HOME/Applications/Rex.app" \
+                  "/Applications/Rex Beta.app" "/Applications/Rex.app"; do
     REX_THEMES_JSON="$_rex_app/Contents/Resources/SuperUI_SuperDesignTokens.bundle/Contents/Resources/themes.json"
     [[ -r "$REX_THEMES_JSON" ]] && break
   done

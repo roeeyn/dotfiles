@@ -53,9 +53,9 @@ alias gwp="git worktree prune"
 # quick switch branches
 alias se="switch-env"
 
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $(brew --prefix)/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+source ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-history-substring-search/zsh-history-substring-search.zsh
 
 # For similar prefixed commands
 bindkey -M vicmd 'k' history-substring-search-up
@@ -70,9 +70,6 @@ bindkey '^[[1;3C' forward-word   # Alt+Right, xterm modifyOtherKeys
 bindkey '^[[1;3D' backward-word  # Alt+Left
 bindkey '^[[1;9C' forward-word   # Alt+Right, meta-flavored variant
 bindkey '^[[1;9D' backward-word  # Alt+Left
-
-# Great history tool
-eval "$(mcfly init zsh)"
 
 # Fast move between folders
 eval "$(zoxide init zsh)"
@@ -90,11 +87,13 @@ source "$HOME/.switch_env.zsh"
 # Initialize completion system
 autoload -Uz compinit
 # Check if .zcompdump is older than 24 hours
-if [[ -f ${ZDOTDIR:-$HOME}/.zcompdump && -n $(find ${ZDOTDIR:-$HOME}/.zcompdump -mtime +1 2>/dev/null) ]]; then
+_zcd_stale=(${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24))
+if (( $#_zcd_stale )); then
   compinit
 else
   compinit -C
 fi
+unset _zcd_stale
 
 # bun completions
 [ -s "/Users/roeeyn/.bun/_bun" ] && source "/Users/roeeyn/.bun/_bun"

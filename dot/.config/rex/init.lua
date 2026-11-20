@@ -61,3 +61,25 @@ rex.action {
         return { window_id = w.window_id }
     end,
 }
+
+-- After a server restart: resume each pane's Claude conversation (cls --resume <id>).
+-- Runs the rex-restore zsh function in its own tab, so the plan and y/N prompt are visible;
+-- the tab closes itself once the resumes are sent, and stays open on "no" or an error.
+rex.action {
+    name = 'restore_claude',
+    title = 'Restore Claude Sessions',
+    keywords = 'restore resume claude cls sessions restart recover reopen',
+    run = function(ctx, args)
+        local w, err = rex.session.new_window {
+            window_label = 'Restore',
+            layout = rex.layout.block {
+                flavor = 'com.superlogical.terminal.shell',
+                options = { initial_input = 'rex-restore && exit\n' },
+            },
+        }
+        if err ~= nil then
+            error(err, 0)
+        end
+        return { window_id = w.window_id }
+    end,
+}

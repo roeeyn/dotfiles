@@ -138,20 +138,11 @@ cask "dbeaver-community"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 # Web browser
-cask "firefox@developer-edition"
-cask "font-fira-code"
-cask "font-hack-nerd-font"
-cask "font-jetbrains-mono"
-cask "font-symbols-only-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-# Web browser
 cask "google-chrome"
 # Keyboard customiser
 cask "karabiner-elements"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
-# Knowledge base that works on top of a local folder of plain text Markdown files
-cask "obsidian"
 # Client program for the OpenVPN Access Server
 cask "openvpn-connect"
 # Quick Look generator for Markdown files
@@ -162,33 +153,8 @@ cask "raycast"
 cask "slack"
 # Music streaming service
 cask "spotify"
-# Open-source code editor
-cask "visual-studio-code"
 # Multiplayer code editor
 cask "zed"
-# Video communication and virtual meeting platform
-cask "zoom"
-vscode "bierner.markdown-mermaid"
-vscode "bradlc.vscode-tailwindcss"
-vscode "docker.docker"
-vscode "eamodio.gitlens"
-vscode "esbenp.prettier-vscode"
-vscode "jakebecker.elixir-ls"
-vscode "kamikillerto.vscode-colorize"
-vscode "mechatroner.rainbow-csv"
-vscode "ms-azuretools.vscode-containers"
-vscode "ms-azuretools.vscode-docker"
-vscode "ms-python.debugpy"
-vscode "ms-python.python"
-vscode "ms-python.vscode-pylance"
-vscode "ms-vscode-remote.remote-containers"
-vscode "ms-vsliveshare.vsliveshare"
-vscode "phoenixframework.phoenix"
-vscode "phplasma.csv-to-table"
-vscode "rickaym.manim-sideview"
-vscode "ritwickdey.liveserver"
-vscode "vscode-icons-team.vscode-icons"
-vscode "vscodevim.vim"
 go "cmd/go"
 go "cmd/gofmt"
 npm "@tobilu/qmd"

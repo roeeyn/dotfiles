@@ -58,8 +58,6 @@ brew "luarocks"
 brew "markdownlint-cli"
 # Mac App Store command-line interface
 brew "mas"
-# Fly through your shell history
-brew "mcfly"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -151,8 +149,6 @@ cask "qlmarkdown"
 cask "raycast"
 # Team communication and collaboration software
 cask "slack"
-# Music streaming service
-cask "spotify"
 # Multiplayer code editor
 cask "zed"
 go "cmd/go"

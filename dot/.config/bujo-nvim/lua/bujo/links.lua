@@ -202,7 +202,23 @@ function M.note_path(name)
     -- Verbatim title, then the kebab stem `:BujoNote` would have written, then
     -- case-folded — so `[[Broadway 101 Elixir Pipelines]]`, `[[broadway-101-elixir-pipelines]]` and
     -- `[[broadway 101 elixir pipelines]]` all land on the same note.
-    return exact[name] or exact[M.slug(name)] or folded[name:lower()]
+    local hit = exact[name] or exact[M.slug(name)] or folded[name:lower()]
+    if hit or not name:match '^%u+%-%d+$' then
+        return hit
+    end
+
+    -- [[ABC-12]] → `ABC-12 <short name>.md`: ticket pages keep the line's
+    -- token short and the filename descriptive (see bujo/page.lua). The key
+    -- must be followed by a space, so ABC-1 never claims `ABC-12 ...`.
+    -- Case-sensitive on purpose: lowercase kebab notes (`abc-12-runbook`)
+    -- are not the ticket's page. Several matches → the shortest stem.
+    local best
+    for stem, f in pairs(exact) do
+        if stem:sub(1, #name + 1) == name .. ' ' and (not best or #stem < #best.stem or (#stem == #best.stem and stem < best.stem)) then
+            best = { stem = stem, path = f }
+        end
+    end
+    return best and best.path
 end
 
 --- The reference record under 1-based byte column `col`, or nil.

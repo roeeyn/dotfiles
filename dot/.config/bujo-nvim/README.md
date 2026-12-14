@@ -59,6 +59,34 @@ unaffected):
 
 `<leader>ft` (pending tasks picker) floats `!` tasks to the top of the list.
 
+## Pages (`lua/bujo/page.lua`)
+
+A daily note is an index: one line per task. A task's details — dated
+status lines, notes, finished subtasks — live in its **page**, linked by a
+short token at the end of the task line:
+
+```markdown
+- [ ] Ship the widget ABC-12 [[ABC-12]]          → notes/ABC-12 ship the widget.md
+    - [ ] review the PR                          (open subtasks stay here)
+- [ ] Ping the team about the offsite [[offsite]] → notes/offsite.md
+```
+
+- A task naming a ticket gets a **ticket page**: the token is just the key
+  (`[[ABC-12]]`, short, so soft-wrap stays honest), the filename is
+  `<KEY> <short name>.md` so oil and the `@` picker say what it is about.
+  `[[ABC-12]]` resolves by filename prefix, so one page collects that
+  ticket's history across tasks and days. Other tasks get `[[<name>]]`.
+- `<CR>` anywhere on a task line **enters** its page; `<C-o>` returns. On a
+  task without a page, `<CR>` asks for a name (suggested from the line,
+  prefixed with the first ticket key) and **promotes** it, then enters.
+- **Promote** (`<CR>`, `<leader>np`, `:BujoPromote`) moves the task's note
+  lines and `[x]`/`[-]` subtasks (with their subtrees) to the end of the
+  page and keeps open `- [ ]` subtasks in the daily note, so they still
+  migrate and still show in `<leader>ft`. Promoting again appends new
+  detail lines to the same page. The page is saved before the daily note.
+- `gx` / `<leader>o` are unchanged: on `ABC-12` they open Jira, on the
+  `[[ABC-12]]` token they open the page, like any wikilink.
+
 ## Migration (`:BujoToday` on a fresh day)
 
 If today's note doesn't exist yet, the **nearest previous existing** daily
@@ -87,6 +115,7 @@ re-runs migration.
 | `:BujoToggle` | toggle `- [ ]` ↔ `- [x]` on the line or range (never touches `>` `<` `-`) |
 | `:BujoNote <name>` | create/open `notes/<kebab-case-name>.md` with a `# Title` (tab-completes existing notes) |
 | `:BujoNew` | quick-capture `notes/YYYY-MM-DD Note <n>.md`, auto-incrementing `<n>` |
+| `:BujoPromote` | move the task's details into its page (creating it), see Pages |
 | `:BujoShortenLinks` | rewrite `[MSG-1234](url)` / `[repo#56](url)` links into bare refs (see below) |
 
 ## Keymaps (`<leader>` = space)
@@ -98,6 +127,8 @@ re-runs migration.
 | `<leader>x` / `<leader>;l` | toggle checkbox (normal: current line; visual: range); `;l` mirrors the main-nvim comment-line binding |
 | `<leader>a` | **a**dd task: insert `- [ ]` below the cursor (same indent), insert mode |
 | `<leader>nn` | **n**ew **n**ote: `:BujoNew` |
+| `<leader>np` | **n**ote: **p**romote the task to its page |
+| `<CR>` / `<C-o>` | enter the task's page (promote if it has none) / come back |
 | `<leader>fd` | **f**ind **d**aily notes, newest first |
 | `<leader>fg` | **f**ind by **g**rep across all of `~/notes` |
 | `<leader>ft` | **f**ind **t**asks: pending `- [ ]` lines, last ~30 days, `!` tasks first |
@@ -182,4 +213,4 @@ NVIM_APPNAME=bujo-nvim nvim --headless -u tests/minimal_init.lua \
 ## Non-goals
 
 No git automation (the repo is managed by hand), no sync, no daemon, no
-agenda views, no wikilinks.
+agenda views.

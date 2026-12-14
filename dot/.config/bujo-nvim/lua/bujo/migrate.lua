@@ -38,6 +38,18 @@ local function mark_migrated(line)
     return (line:gsub('^(%s*%- )%[ %]', '%1[>]', 1))
 end
 
+--- Last line of the block rooted at `i`: subsequent lines with strictly
+--- deeper indentation, ended by a blank line. Shared with bujo.page, whose
+--- promote must move exactly what migration would carry.
+function M.block_end(lines, i)
+    local root_indent = indent_width(lines[i])
+    local last = i
+    while last < #lines and not is_blank(lines[last + 1]) and indent_width(lines[last + 1]) > root_indent do
+        last = last + 1
+    end
+    return last
+end
+
 --- Migrate pending tasks out of a previous daily note.
 --- @param lines string[] the previous note, as-is
 --- @return string[] today_lines blocks to append under today's title
@@ -53,11 +65,7 @@ function M.migrate(lines)
         local line = lines[i]
         if is_pending(line) then
             local root_indent = indent_width(line)
-
-            local last = i
-            while last < n and not is_blank(lines[last + 1]) and indent_width(lines[last + 1]) > root_indent do
-                last = last + 1
-            end
+            local last = M.block_end(lines, i)
 
             for k = i, last do
                 local raw = lines[k]

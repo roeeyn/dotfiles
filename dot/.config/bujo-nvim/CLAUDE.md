@@ -161,6 +161,29 @@ a doubled `▾▾` where two folds start on one line. Because the statuscolumn i
 window-local and set on `FileType markdown`, `gutter()` keeps a filetype guard
 — a window that switches to oil would otherwise run tree-sitter per line.
 
+## Pages (`lua/bujo/page.lua`)
+
+The daily note is an index; a task's details live in a page linked by a
+trailing `[[token]]`. The token must stay **short and in the raw line**:
+short because of the wrap bug (#14409 again — measured on a real
+key-shaped token: 13 raw columns, ~11 rendered), raw because migration
+copies lines verbatim and nothing else crosses days (an extmark- or sidecar-only link dies at the next
+`:BujoToday`). Ticket pages are `notes/<KEY> <short name>.md` with token
+`[[KEY]]`; `links.note_path` resolves a bare key by **case-sensitive**
+`KEY ` filename prefix (shortest stem wins) — case-sensitive so lowercase
+runbooks like `abc-12-...md` are never the ticket's page.
+
+Promote uses `migrate.block_end` — the same block migration carries — and
+keeps open `- [ ]` subtasks (with their subtrees) in the note so migration
+and `pick_tasks` still see them — including one nested under a finished
+subtask, re-indented under the task (migration treats it as its own root);
+everything else moves. A loaded page buffer is the source of truth over
+disk, so unsaved page edits survive a second promote. The page is written
+**before** the note loses the lines (pinned in `tests/page_spec.lua`, same
+reason as open_today). The page token is the task's **last** wikilink,
+since `@` may insert others earlier in the line. `<CR>` is buffer-local on
+markdown and falls through to plain `<CR>` off task lines; gx is untouched.
+
 ## Gotchas learned the hard way
 
 - Ephemeral extmarks with `virt_text_pos = 'inline'` inside a decoration

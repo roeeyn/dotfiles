@@ -155,6 +155,20 @@ describe('bujo.links', function()
             assert.equal(path, links.note_path 'Load Testing Guide')
         end)
 
+        it('resolves a bare ticket key to its page by filename prefix', function()
+            local path = write 'notes/ABC-12 ship the widget.md'
+            write 'notes/ABC-123 something else.md'
+            write 'notes/abc-12-lowercase-runbook.md'
+            assert.equal(path, links.note_path 'ABC-12')
+            assert.is_nil(links.note_path 'ABC-1')
+        end)
+
+        it('prefers the shortest stem when a key has several pages', function()
+            write 'notes/ABC-12 ship the widget follow-ups.md'
+            local path = write 'notes/ABC-12 ship the widget.md'
+            assert.equal(path, links.note_path 'ABC-12')
+        end)
+
         it('falls back to the kebab stem', function()
             local path = write 'notes/elixir-broadway-tips.md'
             assert.equal(path, links.note_path 'elixir-broadway-tips')

@@ -306,6 +306,8 @@ function M.setup(opts)
     -- mention needs the root to list picker candidates; explicit opts win.
     require('bujo.mention').setup(vim.tbl_extend('keep', opts and opts.mention or {}, { root = M.root }))
     require('bujo.review').setup(opts and opts.review)
+    -- page needs the root to create new pages; explicit opts win.
+    require('bujo.page').setup(vim.tbl_extend('keep', opts and opts.page or {}, { root = M.root }))
 
     local command = vim.api.nvim_create_user_command
     command('BujoToday', M.open_today, { desc = "Open (or create + migrate) today's daily note" })

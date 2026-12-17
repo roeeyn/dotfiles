@@ -1,6 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
+    // Personal machine installs casks to /Applications (the HOMEBREW_CASK_OPTS
+    // ~/Applications appdir is work-only), so drop the shared --executablePath.
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--isolated"]
+    },
     "linear": {
       "type": "remote",
       "url": "https://mcp.linear.app/mcp"

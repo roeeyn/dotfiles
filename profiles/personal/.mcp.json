@@ -3,7 +3,7 @@
     "chrome-devtools": {
       "type": "stdio",
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest", "--isolated", "--executablePath", "${HOME}/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"],
+      "args": ["chrome-devtools-mcp@latest", "--isolated"],
       "env": {}
     },
     "context7": {

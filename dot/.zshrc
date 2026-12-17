@@ -28,7 +28,7 @@ if [ -f "$HOME/.config/zsh/db.zsh" ]; then
   source "$HOME/.config/zsh/db.zsh"
 fi
 
-# Homebrew cask defaults (user-level ~/Applications, no admin needed)
+# Homebrew cask defaults (work profile: user-level ~/Applications, no admin needed)
 if [ -f "$HOME/.config/zsh/homebrew.zsh" ]; then
   source "$HOME/.config/zsh/homebrew.zsh"
 fi

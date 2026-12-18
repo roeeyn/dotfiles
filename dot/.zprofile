@@ -1,5 +1,5 @@
 # Login-shell environment. Runs for every login shell, interactive or not, so
-# commands started as `zsh -l -c …` (Rex layout commands, GUI-launched tools)
+# commands started as `zsh -l -c …` (terminal layout commands, GUI-launched tools)
 # get the same PATH as an interactive terminal. Interactive-only setup
 # (prompt, plugins, keybindings, completion) stays in .zshrc.
 

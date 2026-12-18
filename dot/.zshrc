@@ -97,17 +97,3 @@ unset _zcd_stale
 
 # bun completions
 [ -s "/Users/roeeyn/.bun/_bun" ] && source "/Users/roeeyn/.bun/_bun"
-
-# Per-pane Rex themes (rex-theme)
-if [ -f "$HOME/.config/zsh/rex-theme.zsh" ]; then
-  source "$HOME/.config/zsh/rex-theme.zsh"
-fi
-
-# Event hooks for rex-review blocks (inert elsewhere)
-if [ -f "$HOME/.config/zsh/rex-review.zsh" ]; then
-  source "$HOME/.config/zsh/rex-review.zsh"
-fi
-
-if [ -f "$HOME/.config/zsh/rex-restore.zsh" ]; then
-  source "$HOME/.config/zsh/rex-restore.zsh"
-fi

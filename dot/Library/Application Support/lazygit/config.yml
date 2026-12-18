@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
 
 git:
+  mainBranches: [develop, main, master]
   diffRenderers:
     - command: delta --dark --paging=never --hunk-header-style=omit

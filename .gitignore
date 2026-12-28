@@ -72,6 +72,8 @@ dot/.config/gcloud/
 dot/.config/gh-copilot/
 dot/.config/gh/
 dot/.config/goose/skills/
+dot/.config/herdr-app
+dot/.config/herdr-app.pre-dotfiles-*
 dot/.config/htop/
 dot/.config/iterm2/
 dot/.config/jgit/
@@ -100,6 +102,9 @@ dot/.local/bin/cursor-agent
 dot/.local/bin/expert
 dot/.local/state/
 dot/.local/share/
+dot/.local/bin/hc
+dot/.local/bin/herdr-app
+dot/.local/bin/herdr-core
 dot/.local/bin/hs
 dot/.local/bin/mcp-proxy
 dot/.local/bin/mcp-reverse-proxy

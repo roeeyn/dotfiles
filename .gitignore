@@ -85,9 +85,6 @@ dot/.config/simple-update-notifier/
 dot/.config/stripe/
 dot/.config/wireshark/
 dot/.config/yarn/
-dot/.config/zed/conversations/
-dot/.config/zed/embeddings/
-dot/.config/zed/prompts/
 
 # Lua RC
 .luarc.json

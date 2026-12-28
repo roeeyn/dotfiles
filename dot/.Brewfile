@@ -149,8 +149,6 @@ cask "qlmarkdown"
 cask "raycast"
 # Team communication and collaboration software
 cask "slack"
-# Multiplayer code editor
-cask "zed"
 go "cmd/go"
 go "cmd/gofmt"
 npm "@tobilu/qmd"

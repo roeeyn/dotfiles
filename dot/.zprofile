@@ -37,3 +37,6 @@ export VISUAL=slim-nvim
 
 # Added by Obsidian
 export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
+
+# Jenkins login for background programs
+[[ -f "$HOME/.mcpenv/jenkins.env" ]] && source "$HOME/.mcpenv/jenkins.env"
